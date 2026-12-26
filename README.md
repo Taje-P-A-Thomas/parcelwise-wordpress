@@ -1,5 +1,7 @@
 # Parcelwise
 
+![CI](https://github.com/Taje-P-A-Thomas/parcelwise-wordpress/actions/workflows/ci.yml/badge.svg)
+
 WordPress plugin code for the Parcelwise site.
 
 ## Contents
