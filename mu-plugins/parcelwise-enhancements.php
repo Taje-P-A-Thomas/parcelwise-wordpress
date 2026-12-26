@@ -6,8 +6,8 @@
  * Author: Taje Thomas
  */
 if (!defined('ABSPATH')) { exit; }
-define('TAJE_SITE_DESC', 'Parcelwise: same-day courier and parcel delivery across Jamaica, with instant quotes in J$ and live parcel tracking. A concept site by Taje Thomas.');
-define('TAJE_SITE_IMG', '');
+defined('TAJE_SITE_DESC') || define('TAJE_SITE_DESC', 'Parcelwise: same-day courier and parcel delivery across Jamaica, with instant quotes in J$ and live parcel tracking. A concept site by Taje Thomas.');
+defined('TAJE_SITE_IMG') || define('TAJE_SITE_IMG', '');
 
 /* ---- Shared portfolio polish: search description + concept label ---- */
 if (!function_exists('taje_polish_meta')) {
