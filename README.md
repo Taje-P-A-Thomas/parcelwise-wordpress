@@ -9,3 +9,7 @@ WordPress plugin code for the Parcelwise site.
 ## Install
 
 Copy the `parcelwise-bookings` folder into `wp-content/plugins/`, then activate **Parcelwise Bookings** under Plugins in WordPress.
+
+## Portfolio polish (mu-plugin)
+
+`mu-plugins/taje-parcelwise-polish.php` adds a search description and social preview tags, and a short "Concept site" note in the footer saying the site is a portfolio piece with sample names and prices. Copy it into `wp-content/mu-plugins/`.
