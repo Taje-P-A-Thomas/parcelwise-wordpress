@@ -1,0 +1,21 @@
+{
+  "name": "parcelwise-express-theme",
+  "version": "1.0.2",
+  "private": true,
+  "description": "Checks for the theme's JavaScript and CSS (the theme itself needs no build step).",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "php tests/run.php",
+    "build:zip": "bash scripts/build-zip.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@wordpress/prettier-config": "^5.4.1",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "prettier": "npm:wp-prettier@^3.0.3"
+  }
+}

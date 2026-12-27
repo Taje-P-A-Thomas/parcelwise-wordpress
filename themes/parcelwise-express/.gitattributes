@@ -1,0 +1,22 @@
+# Text files use LF line endings.
+* text=auto eol=lf
+
+# Left out of the theme zip (scripts/build-zip.sh uses git archive): checks,
+# tests and tools that the live site does not need.
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.prettierrc.json export-ignore
+/.prettierignore export-ignore
+/eslint.config.mjs export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/tests export-ignore
+/scripts export-ignore
+/README.md export-ignore
+
+# Pictures, fonts and videos are stored as they are.
+*.jpg binary
+*.png binary
+*.webp binary
+*.mp4 binary
+*.woff2 binary

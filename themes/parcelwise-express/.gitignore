@@ -1,0 +1,12 @@
+# Dependencies installed for the checks (not part of the theme)
+/vendor/
+/node_modules/
+
+# Built upload zips
+/dist/
+
+# Local files
+.env
+*.log
+.DS_Store
+Thumbs.db

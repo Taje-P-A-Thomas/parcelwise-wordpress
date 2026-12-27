@@ -1,0 +1,485 @@
+/*
+Theme Name: Parcelwise Express
+Theme URI: https://parcelwise.42web.io
+Author: Taje Thomas
+Author URI: https://parcelwise.42web.io
+Description: A bespoke, standards-compliant delivery/courier theme for Parcelwise Couriers. Clean white sticky header, navy + green brand palette, Poppins/Inter type, and full support for the Parcelwise hub, WooCommerce and GenerateBlocks content.
+Version: 1.0.2
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: parcelwise-express
+Tags: custom-logo, featured-images, block-styles, wide-blocks, full-width-template, e-commerce
+*/
+
+:root {
+	--pxe-navy: #0e2a47;
+	--pxe-navy-2: #173b63;
+	--pxe-green: #16a34a;
+	--pxe-green-d: #15803d;
+	--pxe-sky: #eaf2fb;
+	--pxe-grey: #f5f7fa;
+	--pxe-ink: #1f2937;
+	--pxe-muted: #5b6776;
+	--pxe-line: rgba(14, 42, 71, 0.1);
+	--pxe-radius: 18px;
+	--pxe-wrap: 1180px;
+}
+
+/* ---------- base ---------- */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+	margin: 0;
+	font-family:
+		Inter,
+		system-ui,
+		-apple-system,
+		"Segoe UI",
+		sans-serif;
+	color: var(--pxe-ink);
+	background: #fff;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+.site-title {
+	font-family: Poppins, Inter, sans-serif;
+	color: var(--pxe-navy);
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+}
+a {
+	color: var(--pxe-green-d);
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+img {
+	max-width: 100%;
+	height: auto;
+}
+.pxe-container {
+	width: 100%;
+	max-width: var(--pxe-wrap);
+	margin-inline: auto;
+	padding-inline: 20px;
+}
+
+.skip-link {
+	position: absolute;
+	left: -9999px;
+}
+.skip-link:focus {
+	left: 16px;
+	top: 16px;
+	background: #fff;
+	color: var(--pxe-navy);
+	padding: 10px 16px;
+	border-radius: 10px;
+	z-index: 1000;
+}
+.screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	white-space: nowrap;
+}
+
+/* ---------- header ---------- */
+.pxe-header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	background: #fff;
+	box-shadow: 0 1px 0 var(--pxe-line);
+}
+.pxe-header-inner {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	min-height: 74px;
+}
+.pxe-brand-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	text-decoration: none;
+}
+.pxe-brand .pxe-mark {
+	display: inline-flex;
+	flex: 0 0 auto;
+}
+.site-title {
+	font-family: Poppins, sans-serif;
+	font-weight: 800;
+	font-size: 1.45rem;
+	color: var(--pxe-navy);
+	letter-spacing: -0.02em;
+}
+.pxe-brand-link:hover .site-title {
+	color: var(--pxe-navy);
+}
+
+.pxe-nav {
+	margin-left: auto;
+}
+.pxe-menu {
+	display: flex;
+	align-items: center;
+	gap: 30px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.pxe-menu a {
+	color: var(--pxe-navy);
+	font-weight: 600;
+	font-size: 0.82rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	text-decoration: none;
+	transition: color 0.15s;
+}
+.pxe-menu a:hover {
+	color: var(--pxe-green);
+}
+.pxe-menu .current-menu-item > a {
+	color: var(--pxe-green);
+}
+/* last item = CTA pill (matches "Create an order") */
+.pxe-menu > li:last-child > a {
+	background: var(--pxe-green);
+	color: #fff;
+	border-radius: 999px;
+	padding: 0.7em 1.3em;
+	box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+	letter-spacing: 0.03em;
+}
+.pxe-menu > li:last-child > a:hover {
+	background: var(--pxe-green-d);
+	color: #fff;
+}
+
+.pxe-header-actions {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+.pxe-search-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border: 0;
+	border-radius: 50%;
+	background: var(--pxe-grey);
+	color: var(--pxe-navy);
+	cursor: pointer;
+	transition: background 0.15s;
+}
+.pxe-search-toggle:hover {
+	background: var(--pxe-sky);
+}
+.pxe-header-cart {
+	color: var(--pxe-navy);
+	font-weight: 600;
+	font-size: 0.85rem;
+}
+.pxe-search-panel {
+	border-top: 1px solid var(--pxe-line);
+	background: #fff;
+	padding: 16px 0;
+}
+.pxe-search-panel form {
+	display: flex;
+	gap: 10px;
+	max-width: 520px;
+}
+.pxe-search-panel input[type="search"] {
+	flex: 1;
+	border: 1px solid var(--pxe-line);
+	border-radius: 999px;
+	padding: 0.7em 1.1em;
+	font: inherit;
+}
+
+/* mobile toggle */
+.pxe-menu-toggle {
+	display: none;
+	margin-left: auto;
+	width: 44px;
+	height: 44px;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	position: relative;
+}
+.pxe-menu-toggle span[aria-hidden] {
+	display: block;
+	width: 24px;
+	height: 2px;
+	background: var(--pxe-navy);
+	position: relative;
+	margin: 0 auto;
+	transition: 0.2s;
+}
+.pxe-menu-toggle span[aria-hidden]::before,
+.pxe-menu-toggle span[aria-hidden]::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	width: 24px;
+	height: 2px;
+	background: var(--pxe-navy);
+	transition: 0.2s;
+}
+.pxe-menu-toggle span[aria-hidden]::before {
+	top: -7px;
+}
+.pxe-menu-toggle span[aria-hidden]::after {
+	top: 7px;
+}
+.pxe-menu-toggle[aria-expanded="true"] span[aria-hidden] {
+	background: transparent;
+}
+.pxe-menu-toggle[aria-expanded="true"] span[aria-hidden]::before {
+	top: 0;
+	transform: rotate(45deg);
+}
+.pxe-menu-toggle[aria-expanded="true"] span[aria-hidden]::after {
+	top: 0;
+	transform: rotate(-45deg);
+}
+
+/* ---------- content ---------- */
+#content {
+	min-height: 40vh;
+}
+.pxe-front-main .entry-content > * {
+	margin-top: 0;
+}
+.pxe-main {
+	padding: 48px 0;
+}
+.pxe-page-hero {
+	background: linear-gradient(135deg, var(--pxe-navy), var(--pxe-navy-2));
+	color: #fff;
+	padding: 64px 0 54px;
+	text-align: center;
+}
+.pxe-page-hero h1 {
+	color: #fff;
+	font-size: clamp(2rem, 4vw, 3rem);
+	margin: 0;
+}
+.pxe-page-body {
+	padding: 48px 0 72px;
+}
+.pxe-page-body .pxe-container {
+	max-width: 820px;
+}
+.pxe-page-body h2 {
+	margin-top: 1.6em;
+}
+.pxe-page-body img {
+	border-radius: 14px;
+}
+
+/* generic buttons (mu-plugin also styles these; this is a safe base) */
+.pxe-btn,
+.pxe-page-body .wp-block-button__link {
+	display: inline-block;
+	background: var(--pxe-green);
+	color: #fff;
+	border-radius: 999px;
+	padding: 0.85em 1.7em;
+	font-weight: 600;
+	text-decoration: none;
+	border: 0;
+	transition:
+		background 0.15s,
+		transform 0.15s;
+}
+.pxe-btn:hover {
+	background: var(--pxe-green-d);
+	transform: translateY(-1px);
+	color: #fff;
+}
+
+/* posts / blog */
+.pxe-archive-head {
+	background: var(--pxe-grey);
+	padding: 48px 0;
+	text-align: center;
+}
+.pxe-posts {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 28px;
+	padding: 48px 0;
+}
+.pxe-post-card {
+	background: #fff;
+	border: 1px solid var(--pxe-line);
+	border-radius: var(--pxe-radius);
+	overflow: hidden;
+	box-shadow: 0 8px 24px rgba(14, 42, 71, 0.06);
+}
+.pxe-post-card .pxe-post-body {
+	padding: 22px;
+}
+.pxe-post-card h2 {
+	font-size: 1.25rem;
+	margin: 0 0 0.4em;
+}
+.pxe-post-card .pxe-meta {
+	color: var(--pxe-muted);
+	font-size: 0.85rem;
+}
+
+/* ---------- footer ---------- */
+.pxe-footer {
+	background: var(--pxe-navy);
+	color: rgba(255, 255, 255, 0.8);
+	margin-top: 40px;
+}
+.pxe-footer a {
+	color: rgba(255, 255, 255, 0.82);
+}
+.pxe-footer a:hover {
+	color: #fff;
+}
+.pxe-footer-top {
+	display: grid;
+	grid-template-columns: 1.6fr 1fr 1fr;
+	gap: 40px;
+	padding: 56px 20px 40px;
+}
+.pxe-footer .pxe-brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+.pxe-footer .site-title,
+.pxe-footer .site-title a {
+	color: #fff;
+}
+.pxe-footer-tagline {
+	max-width: 320px;
+	margin: 0.2em 0 0;
+	color: rgba(255, 255, 255, 0.72);
+}
+.pxe-footer .widget-title {
+	color: #fff;
+	font-size: 1rem;
+	margin: 0 0 14px;
+	font-family: Poppins, sans-serif;
+}
+.pxe-footer-menu,
+.pxe-pay {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.pxe-pay {
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+.pxe-pay li {
+	background: rgba(255, 255, 255, 0.08);
+	border-radius: 8px;
+	padding: 0.4em 0.8em;
+	font-size: 0.82rem;
+}
+.pxe-footer-bottom {
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	padding: 20px;
+	font-size: 0.85rem;
+	color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- woocommerce base ---------- */
+.pxe-woocommerce {
+	padding: 20px 0 60px;
+}
+.woocommerce ul.products li.product {
+	border-radius: var(--pxe-radius);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+	.pxe-menu-toggle {
+		display: block;
+	}
+	.pxe-nav {
+		position: fixed;
+		inset: 74px 0 auto 0;
+		background: #fff;
+		border-bottom: 1px solid var(--pxe-line);
+		box-shadow: 0 20px 40px rgba(14, 42, 71, 0.12);
+		max-height: 0;
+		overflow: hidden;
+		transition: max-height 0.25s;
+		margin: 0;
+	}
+	.pxe-nav.is-open {
+		max-height: 80vh;
+	}
+	.pxe-menu {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		padding: 8px 20px 20px;
+	}
+	.pxe-menu a {
+		display: block;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--pxe-line);
+	}
+	.pxe-menu > li:last-child > a {
+		text-align: center;
+		margin-top: 12px;
+		border-bottom: 0;
+	}
+	.pxe-header-actions {
+		margin-left: 0;
+	}
+	.pxe-footer-top {
+		grid-template-columns: 1fr;
+		gap: 28px;
+	}
+}
+
+/* Hide the brand plugin's duplicate logo emblem (this theme renders its own) */
+.pxe-brand .site-title::before,
+.pxe-brand-link::before,
+.pxe-brand::before,
+.site-title::before,
+.pxe-header .site-title::before,
+.pxe-header .pxe-brand-link::after {
+	content: none !important;
+	display: none !important;
+	background: none !important;
+}
