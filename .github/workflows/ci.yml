@@ -32,3 +32,35 @@ jobs:
             exit 1
           fi
           echo "$(grep -c '^No syntax errors' php-lint.log) PHP files passed."
+
+  phpcs:
+    name: WordPress coding standard (PHPCS)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+      - name: Install PHPCS and the WordPress standard
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Check the custom code
+        run: vendor/bin/phpcs
+
+  tests:
+    name: Tests (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - name: Run the tests
+        run: php tests/run.php
