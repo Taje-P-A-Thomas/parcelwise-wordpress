@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<ruleset name="Parcelwise site code">
+	<description>WordPress coding standard for the custom code in this repo (Parcelwise).</description>
+
+	<file>.</file>
+
+	<!-- Third-party code is checked by its own authors, not here. -->
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<!-- The test scripts run in a terminal, not in WordPress. -->
+	<exclude-pattern>/tests/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="parallel" value="8"/>
+	<arg value="sp"/>
+
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.4"/>
+
+	<!-- Code must run on every PHP version from 7.4 up. -->
+	<rule ref="PHPCompatibilityWP"/>
+
+	<!--
+	WordPress-Extra is WordPress-Core (formatting, naming, PHP rules) plus the
+	security, database and best-practice sniffs. The separate WordPress-Docs
+	ruleset (a docblock on every function and property) is left out on purpose:
+	each file already opens with a header comment, and writing hundreds of
+	docblocks adds no safety.
+	-->
+	<rule ref="WordPress-Extra">
+		<!--
+		File names: these files are already live on the site under these names and
+		are loaded by those names, so the class-*.php naming rule is not applied.
+		-->
+		<exclude name="WordPress.Files.FileName"/>
+		<!--
+		Yoda conditions ("'x' === $a" instead of "$a === 'x'") are pure style and
+		cannot be fixed automatically; rewriting every comparison by hand risks
+		mistakes for no gain.
+		-->
+		<exclude name="WordPress.PHP.YodaConditions"/>
+	</rule>
+
+	<!-- A closing brace goes on its own line, lined up with the line that opened it. -->
+	<rule ref="Squiz.WhiteSpace.ScopeClosingBrace"/>
+
+	<!-- Indent with tabs, exactly one level per block (HTML and comments are left alone). -->
+	<rule ref="Generic.WhiteSpace.ScopeIndent">
+		<properties>
+			<property name="exact" value="true"/>
+			<property name="tabIndent" value="true"/>
+			<property name="ignoreIndentationTokens" type="array">
+				<element value="T_COMMENT"/>
+				<element value="T_DOC_COMMENT_OPEN_TAG"/>
+				<element value="T_INLINE_HTML"/>
+			</property>
+		</properties>
+	</rule>
+
+</ruleset>

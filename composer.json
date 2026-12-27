@@ -1,0 +1,21 @@
+{
+    "name": "taje-p-a-thomas/site-code-checks",
+    "description": "Coding standard checks and tests for this site's custom WordPress code.",
+    "type": "project",
+    "license": "proprietary",
+    "require-dev": {
+        "wp-coding-standards/wpcs": "^3.1",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "scripts": {
+        "lint": "phpcs",
+        "format": "phpcbf",
+        "test": "@php tests/run.php"
+    }
+}
