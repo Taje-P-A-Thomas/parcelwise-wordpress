@@ -33,6 +33,23 @@ jobs:
           fi
           echo "$(grep -c '^No syntax errors' php-lint.log) PHP files passed."
 
+  json:
+    name: JSON files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate every JSON file
+        run: |
+          set -euo pipefail
+          status=0
+          count=0
+          while IFS= read -r -d '' f; do
+            count=$((count + 1))
+            python3 -m json.tool "$f" > /dev/null || { echo "Invalid JSON: $f"; status=1; }
+          done < <(find . -name '*.json' -not -path './.git/*' -not -path '*/node_modules/*' -not -path './vendor/*' -print0)
+          echo "$count JSON files checked."
+          exit $status
+
   phpcs:
     name: WordPress coding standard (PHPCS)
     runs-on: ubuntu-latest
@@ -45,7 +62,7 @@ jobs:
           tools: composer:v2
       - name: Install PHPCS and the WordPress standard
         run: composer install --no-interaction --no-progress --prefer-dist
-      - name: Check the custom code
+      - name: Check the site code and the theme
         run: vendor/bin/phpcs
 
   tests:
@@ -62,5 +79,35 @@ jobs:
           php-version: ${{ matrix.php }}
           coverage: none
           tools: none
-      - name: Run the tests
+      - name: Run the site code's tests
         run: php tests/run.php
+      - name: Run the theme's tests
+        run: php themes/parcelwise-express/tests/run.php
+
+  theme-js-css:
+    name: Theme JavaScript and CSS (ESLint, Prettier) and upload zip
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: themes/parcelwise-express
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: themes/parcelwise-express/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - name: Build the upload zip and check what is in it
+        run: |
+          set -euo pipefail
+          npm run build:zip
+          unzip -Z1 dist/parcelwise-express.zip > zip-files.txt
+          grep -qx 'parcelwise-express/style.css' zip-files.txt
+          grep -qx 'parcelwise-express/functions.php' zip-files.txt
+          if grep -E '/(tests|scripts|node_modules)/|package(-lock)?\.json$|README\.md$' zip-files.txt; then
+            echo "The zip holds files the live site does not need." >&2
+            exit 1
+          fi

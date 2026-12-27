@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <ruleset name="Parcelwise site code">
-	<description>WordPress coding standard for the custom code in this repo (Parcelwise).</description>
+	<description>WordPress coding standard for the custom code in this repo: the site's own code and its theme (Parcelwise).</description>
 
 	<file>.</file>
 
@@ -31,7 +31,9 @@
 	<rule ref="WordPress-Extra">
 		<!--
 		File names: these files are already live on the site under these names and
-		are loaded by those names, so the class-*.php naming rule is not applied.
+		are loaded by those names (and WordPress loads the theme templates by
+		theirs: header.php, single.php and so on), so the class-*.php naming rule is
+		not applied.
 		-->
 		<exclude name="WordPress.Files.FileName"/>
 		<!--
@@ -54,6 +56,38 @@
 				<element value="T_COMMENT"/>
 				<element value="T_DOC_COMMENT_OPEN_TAG"/>
 				<element value="T_INLINE_HTML"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!--
+	The site's theme in themes/parcelwise-express/ keeps its own two rules: every
+	translatable string uses the theme's text domain (parcelwise-express), and every
+	function, constant, hook and global it adds starts with its prefix
+	(parcelwise_express). Both apply to the theme folder only, so the site's plugin
+	code is checked exactly as before.
+	-->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="parcelwise-express"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.WP.I18n.TextDomainMismatch">
+		<include-pattern>/themes/parcelwise-express/*</include-pattern>
+	</rule>
+	<rule ref="WordPress.WP.I18n.MissingArgDomain">
+		<include-pattern>/themes/parcelwise-express/*</include-pattern>
+	</rule>
+	<rule ref="WordPress.WP.I18n.MissingArgDomainDefault">
+		<include-pattern>/themes/parcelwise-express/*</include-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<include-pattern>/themes/parcelwise-express/*</include-pattern>
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="parcelwise_express"/>
 			</property>
 		</properties>
 	</rule>

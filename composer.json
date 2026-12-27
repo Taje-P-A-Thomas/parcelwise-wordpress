@@ -1,6 +1,6 @@
 {
     "name": "taje-p-a-thomas/site-code-checks",
-    "description": "Coding standard checks and tests for this site's custom WordPress code.",
+    "description": "Coding standard checks and tests for this site's custom WordPress code and theme.",
     "type": "project",
     "license": "proprietary",
     "require-dev": {
@@ -16,6 +16,9 @@
     "scripts": {
         "lint": "phpcs",
         "format": "phpcbf",
-        "test": "@php tests/run.php"
+        "test": [
+            "@php tests/run.php",
+            "@php themes/parcelwise-express/tests/run.php"
+        ]
     }
 }
