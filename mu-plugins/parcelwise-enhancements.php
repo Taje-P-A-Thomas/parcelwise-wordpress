@@ -4,6 +4,8 @@
  * Description: A search description and a concept-site label. Sample tracking numbers that work (PW-10231 delivered, PW-10234 out for delivery) and no dead social links. Built by Taje Thomas.
  * Version: 2.0.0
  * Author: Taje Thomas
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

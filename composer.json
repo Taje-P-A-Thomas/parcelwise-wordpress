@@ -2,7 +2,7 @@
     "name": "taje-p-a-thomas/site-code-checks",
     "description": "Coding standard checks and tests for this site's custom WordPress code and theme.",
     "type": "project",
-    "license": "proprietary",
+    "license": "GPL-2.0-or-later",
     "require-dev": {
         "wp-coding-standards/wpcs": "^3.1",
         "phpcompatibility/phpcompatibility-wp": "^2.1",

@@ -65,5 +65,4 @@ The site repo's GitHub Actions workflow runs all of these, plus a PHP syntax che
 
 ## Licence
 
-GNU General Public License v2 or later, as declared in `style.css`.
-
+GPL-2.0-or-later (GNU General Public License v2 or later). Copyright (c) 2026 Tajé Pierre André Thomas for his own code; see [LICENSE](LICENSE). Third-party files keep their own licences.
