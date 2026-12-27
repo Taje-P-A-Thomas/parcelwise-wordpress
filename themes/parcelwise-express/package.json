@@ -1,5 +1,5 @@
 {
-  "name": "parcelwise-express-theme",
+  "name": "parcelwise-express",
   "version": "1.0.2",
   "private": true,
   "description": "Checks for the theme's JavaScript and CSS (the theme itself needs no build step).",
