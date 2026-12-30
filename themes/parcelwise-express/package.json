@@ -1,6 +1,6 @@
 {
   "name": "parcelwise-express",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Checks for the theme's JavaScript and CSS (the theme itself needs no build step).",
   "license": "GPL-2.0-or-later",

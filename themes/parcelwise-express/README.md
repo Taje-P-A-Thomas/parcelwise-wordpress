@@ -4,7 +4,7 @@
 
 A custom classic WordPress theme for **Parcelwise Couriers, a concept delivery and courier site**: a clean white sticky header and a navy and green palette, with Poppins headings and Inter for body text. It is built to carry the site's own plugin and page-builder content, so it fires every standard WordPress hook, renders page content full width and supports WooCommerce.
 
-**Live site:** https://parcelwise.42web.io. This theme lives in `themes/parcelwise-express/` of the site's repo, next to the site's own plugin code (see the [site README](../../README.md)). Theme slug `parcelwise-express`, version 1.0.2.
+**Live site:** https://parcelwise.42web.io. This theme lives in `themes/parcelwise-express/` of the site's repo, next to the site's own plugin code (see the [site README](../../README.md)). Theme slug `parcelwise-express`, version 1.0.3.
 
 Built by Taje Thomas.
 

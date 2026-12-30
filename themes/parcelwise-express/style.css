@@ -4,7 +4,7 @@ Theme URI: https://parcelwise.42web.io
 Author: Taje Thomas
 Author URI: https://parcelwise.42web.io
 Description: A bespoke, standards-compliant delivery/courier theme for Parcelwise Couriers. Clean white sticky header, navy + green brand palette, Poppins/Inter type, and full support for the Parcelwise hub, WooCommerce and GenerateBlocks content.
-Version: 1.0.2
+Version: 1.0.3
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -17,8 +17,9 @@ Tags: custom-logo, featured-images, block-styles, wide-blocks, full-width-templa
 :root {
 	--pxe-navy: #0e2a47;
 	--pxe-navy-2: #173b63;
-	--pxe-green: #16a34a;
-	--pxe-green-d: #15803d;
+	/* Go green, one shade deeper so white button text reads at 5:1 (was 3.3:1). */
+	--pxe-green: #15803d;
+	--pxe-green-d: #116530;
 	--pxe-sky: #eaf2fb;
 	--pxe-grey: #f5f7fa;
 	--pxe-ink: #1f2937;
