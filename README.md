@@ -8,6 +8,14 @@ Custom WordPress code for **Parcelwise Couriers**, a courier site with an instan
 
 Built by Taje Thomas.
 
+## Screenshots
+
+From the live site, January 2027.
+
+| | |
+| --- | --- |
+| ![Home with parcel tracking](docs/screenshots/home.jpg)<br>Home with parcel tracking | ![Book a pickup with an instant price](docs/screenshots/book-a-pickup.jpg)<br>Book a pickup with an instant price |
+
 ## Features
 
 - Instant quote calculator by parcel size, destination and delivery speed, with the same price worked out again on the server
