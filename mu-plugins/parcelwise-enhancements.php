@@ -10,7 +10,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-defined( 'TAJE_SITE_DESC' ) || define( 'TAJE_SITE_DESC', 'Parcelwise: same-day courier and parcel delivery across Jamaica, with instant quotes in J$ and live parcel tracking. A concept site by Taje Thomas.' );
+defined( 'TAJE_SITE_DESC' ) || define( 'TAJE_SITE_DESC', 'Parcelwise: same-day courier and parcel delivery across Jamaica, with instant quotes in J$ and live parcel tracking. A concept site. Designed and Developed by Tajé Pierre André Thomas.' );
 defined( 'TAJE_SITE_IMG' ) || define( 'TAJE_SITE_IMG', '' );
 
 /* ---- Shared portfolio extras: search description + concept label ---- */
@@ -51,7 +51,7 @@ if ( ! function_exists( 'taje_polish_meta' ) ) {
 		if ( is_admin() ) {
 			return;
 		}
-		echo '<div class="taje-concept-note" role="note"><span>Concept site</span> designed and built by Taje Thomas as a portfolio piece. Names, prices and orders are samples; nothing here is a real business or takes real payments.</div>';
+		echo '<div class="taje-concept-note" role="note"><span>Concept site</span> Designed and Developed by Tajé Pierre André Thomas as a portfolio piece. Names, prices and orders are samples; nothing here is a real business or takes real payments.</div>';
 		echo '<style>.taje-concept-note{background:#14141a;color:#ececf1;font:500 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:12px 16px;margin:0}.taje-concept-note span{display:inline-block;background:#ececf1;color:#14141a;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11px;padding:2px 8px;border-radius:999px;margin-right:6px}</style>';
 	// Dropdown parents that link to "#": point them at their first sub-page so tapping them goes somewhere.
 		echo '<script>document.querySelectorAll(\'li.menu-item-has-children > a[href="#"]\').forEach(function(a){var s=a.parentNode.querySelector(".sub-menu a[href]:not([href=\\"#\\"])");if(s){a.setAttribute("href",s.getAttribute("href"));}});</script>';

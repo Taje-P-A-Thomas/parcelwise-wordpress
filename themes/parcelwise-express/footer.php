@@ -74,7 +74,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 
 		<div class="pxe-footer-bottom pxe-container">
-			<span>&copy; <?php echo esc_html( date_i18n( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?> &middot; <?php esc_html_e( 'Built by Taje Thomas', 'parcelwise-express' ); ?></span>
+			<span>&copy; <?php echo esc_html( date_i18n( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?> &middot; <?php esc_html_e( 'Designed and Developed by Tajé Pierre André Thomas', 'parcelwise-express' ); ?></span>
 		</div>
 	</footer>
 </div><!-- #page -->
